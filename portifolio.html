@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prasanth | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="welcome-section" class="welcome-container">
+        <div class="suits-hero">
+            <span class="suit black-suit">&spades;</span>
+            <span class="suit red-suit">&hearts;</span>
+            <span class="suit red-suit">&diams;</span>
+            <span class="suit black-suit">&clubs;</span>
+        </div>
+        <h1 class="welcome-title">Pick a Card.</h1>
+    </header>
+
+    <main>
+        <!-- PROFILE SECTION (Card 1) -->
+        <section id="profile-section" class="table-background">
+            
+            <div class="glossy-card ace-of-spades">
+                
+                <div class="card-corner top-left">
+                    <span class="rank">A</span>
+                    <span class="suit black-suit">&spades;</span>
+                </div>
+
+                <div class="card-content">
+                    <h2 class="card-name">PRASANTH</h2>
+                    
+                    <!-- FIX: Grouped details and bio into ONE section so they open/close together -->
+                    <div class="card-details">
+                        <p><strong>Age:</strong> 18</p>
+                        <p><strong>Home Town:</strong> Razole, Konaseema</p>
+                        
+                        <br>
+
+                        <div class="card-bio">
+                            <p>
+                                "I’m a B.Tech student who spends most of my time creating bugs and occasionally fixing them. I’m a movie addict, a part-time gamer, and a full-time deadline survivor. Powered by tea, random ideas, late-night coding, and the hope that everything will somehow work on the first try."
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card-corner bottom-right">
+                    <span class="rank">A</span>
+                    <span class="suit black-suit">&spades;</span>
+                </div>
+                
+            </div>
+            
+        </section>
+
+        <!-- PROJECTS & SKILLS SECTION (Card 2) -->
+        <section id="projects-section" class="table-background">
+            
+            <div class="glossy-card king-of-diamonds" style="margin-top: 30px;">
+                
+                <div class="card-corner top-left">
+                    <span class="rank">K</span>
+                    <span class="suit red-suit">&diams;</span>
+                </div>
+
+                <div class="card-content">
+                    <h2 class="card-name">MY HAND</h2>
+                    
+                    <!-- This one starts collapsed so only the top card is open by default -->
+                    <div class="card-details collapsed-section">
+                        <p><strong>Technical Stack:</strong> C Programming, Python</p>
+                        <p><strong>Coursework:</strong> NPTEL The Joy of Computing using Python</p>
+                        <p><strong>Repositories:</strong> <a href="https://github.com" target="_blank">My GitHub Profile</a></p>
+                        
+                        <br>
+                        
+                        <p><strong>Design Work:</strong></p>
+                        <ul style="list-style-type: none; text-align: left; padding: 10px; background: #f9f9f9; border-radius: 5px;">
+                            <li>&spades; <em>MAHOTSAV Fest Poster</em> (Ancient text styling)</li>
+                            <li>&hearts; <em>Professional Identity Cards</em> (CEO / Manager profiles)</li>
+                            <li>&diams; <em>Generative Visuals</em> (Voxel textures, cinematic lighting)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-corner bottom-right">
+                    <span class="rank">K</span>
+                    <span class="suit red-suit">&diams;</span>
+                </div>
+                
+            </div>
+            
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact-footer" class="footer-deck">
+        <div class="footer-card-info">
+            <h3>Contact Deal</h3>
+            <div class="contact-links collapsed-section">
+                <p><strong>Mobile:</strong> <a href="tel:9390937748">9390937748</a></p>
+                <p><strong>Email:</strong> <a href="mailto:prasanthchollangi99@gmail.com">prasanthchollangi99@gmail.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+    const headings = document.querySelectorAll('h2, h3');
+    
+    headings.forEach(heading => {
+        heading.addEventListener('click', function() {
+            const content = this.nextElementSibling;
+            
+            document.querySelectorAll('.card-details, .contact-links').forEach(block => {
+                if (block !== content) {
+                    block.classList.add('collapsed-section');
+                }
+            });
+
+            if (content) {
+                content.classList.toggle('collapsed-section');
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

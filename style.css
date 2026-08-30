@@ -1,0 +1,144 @@
+/* --- GLOBAL SETTINGS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Latin725 Md Bt with standard fallback */
+    font-family: 'Latin725 Md Bt', Georgia, serif; 
+    color: #000000;
+    /* Light gray background with a tiny, subtle playing card suit pattern */
+    background-color: #f0f0f0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='5' y='20' font-size='10' fill='%23cccccc'%3E%26%239824%3B%3C/text%3E%3Ctext x='25' y='40' font-size='10' fill='%23cccccc'%3E%26%239827%3B%3C/text%3E%3C/svg%3E");
+    line-height: 1.6;
+}
+
+/* --- TYPOGRAPHY & GLOSSY HEADINGS --- */
+h1, h2, h3 {
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 2px;
+    cursor: pointer;
+    /* Glossy text effect */
+    background: linear-gradient(to bottom, #d4af37 0%, #ffdf73 50%, #aa7700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* --- WELCOME HERO SECTION --- */
+.welcome-container {
+    text-align: center;
+    padding: 50px 20px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-bottom: 2px solid #ddd;
+}
+
+.suits-hero .suit {
+    font-size: 1.5rem; /* Kept small as requested */
+    margin: 0 10px;
+}
+
+.black-suit { color: #1a1a1a; }
+.red-suit { color: #cc0000; }
+
+.welcome-title {
+    font-size: 3rem;
+    margin-top: 15px;
+}
+
+/* --- MAIN PROFILE CARD --- */
+main {
+    display: flex;
+    /* FIX: Added column direction so multiple cards stack vertically */
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    gap: 30px; /* Adds nice spacing between the cards */
+}
+
+.glossy-card {
+    /* Clean white and minimalist grey */
+    background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 50%, #e6e6e6 100%);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+    /* Glossy card shadow effect */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), inset 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.card-corner {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'Impact', sans-serif;
+}
+
+.top-left {
+    top: 15px;
+    left: 15px;
+}
+
+.bottom-right {
+    bottom: 15px;
+    right: 15px;
+    transform: rotate(180deg);
+}
+
+.card-content {
+    text-align: center;
+    padding: 20px 40px;
+}
+
+.card-name {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+/* --- MINIMIZE / MAXIMIZE SECTIONS --- */
+/* FIX: Simplified the target classes and increased max-height for mobile safety */
+.card-details, .contact-links {
+    background-color: #ffffff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    /* Smooth transition for opening/closing */
+    max-height: 1000px; 
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+}
+
+.collapsed-section {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    border: none;
+    margin-bottom: 0; /* Ensures no weird spacing when closed */
+}
+
+/* --- FOOTER --- */
+.footer-deck {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: rgba(230, 230, 230, 0.9);
+    border-top: 2px solid #ccc;
+}
+
+.footer-deck a {
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-deck a:hover {
+    color: #cc0000;
+}
